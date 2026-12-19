@@ -25,9 +25,10 @@ hl.bind(MainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }), { de
 hl.bind(MainMod .. " + Y", hl.dsp.window.pin(), { description = "Pin window" })
 hl.bind(MainMod .. " + T", hl.dsp.layout("togglesplit"), { description = "Toggle split mode" })
 hl.bind(MainMod .. " + B", hl.dsp.exec_cmd("uwsm app -- " .. WebBrowser), { description = "Open browser" })
-hl.bind(MainMod .. " + D", hl.dsp.exec_cmd("vesktop"), { description = "Open Vesktop" })
+hl.bind(MainMod .. " + D", hl.dsp.exec_cmd("uwsm app -- vesktop"), { description = "Open Vesktop" })
 hl.bind(MainMod .. " + SHIFT + D", hl.dsp.exec_cmd("makoctl dismiss -a"), { description = "Clear notifications" })
 hl.bind(MainMod .. " + N", hl.dsp.exec_cmd("uwsm app -- obsidian"), { description = "Open Obsidian" })
+hl.bind(MainMod .. " + S", hl.dsp.exec_cmd("uwsm app -- " .. Terminal .. " -e nvim"))
 
 -- ============================================================
 -- Grouping
@@ -86,6 +87,12 @@ hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("asusctl -p"), { description = 
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+
+-- ============================================================
+-- SwitchEvents
+-- ============================================================
+
+hl.bind("switch:Lid Switch", hl.dsp.exec_cmd("hyprlock -q"), { description = "Lock on lid close" })
 
 -- ============================================================
 -- Brightness
@@ -315,14 +322,30 @@ hl.bind(
 		workspace = "special",
 	})
 )
-hl.bind(MainMod .. " + equal", hl.dsp.workspace.toggle_special("special"))
-hl.bind(MainMod .. " + space", hl.dsp.workspace.toggle_special("scratchpad"))
 hl.bind(
-	MainMod .. " + ALT + SHIFT + F1",
+	MainMod .. " + SHIFT + equal",
 	hl.dsp.window.move({
-		workspace = "special:scratchpad",
+		workspace = "e+0",
 	})
 )
+
+hl.bind(MainMod .. " + equal", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(MainMod .. " + space", hl.dsp.workspace.toggle_special("scratchpad"))
+
+print("pressed")
+hl.bind(MainMod .. " + SHIFT + space", function()
+	local scratchpad = hl.get_workspace("special:scratchpad")
+
+	if scratchpad.monitor ~= nil then
+		hl.dsp.window.move({
+			workspace = "e+0",
+		})
+	else
+		hl.dsp.window.move({
+			workspace = "special:scratchpad",
+		})
+	end
+end)
 
 -- ============================================================
 -- Config

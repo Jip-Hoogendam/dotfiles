@@ -1,0 +1,23 @@
+// Add lines like this to spawn processes at startup.
+// Note that running niri as a session supports xdg-desktop-autostart,
+// which may be more convenient to use.
+// See the binds section below for more spawn examples.
+
+spawn-sh-at-startup "touch /tmp/cover.css"
+spawn-at-startup "waybar"
+spawn-at-startup "fcitx5 -d"
+spawn-at-startup "wayBarApp"
+spawn-at-startup "mako"
+spawn-sh-at-startup "swaybg -o \\* -i /usr/share/wallpapers/custom/control-tv-segment.png -m fill"
+spawn-sh-at-startup "nm-applet --indicator"
+
+spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
+spawn-at-startup "/usr/lib/pam_kwallet_init"
+spawn-sh-at-startup "systemctl --user import-environment"
+spawn-sh-at-startup "hash dbus-update-activation-environment 2>/dev/null"
+spawn-sh-at-startup "dbus-update-activation-environment --systemd"
+spawn-at-startup "kdeconnectd"
+spawn-at-startup "kdeconnect-indicator"
+spawn-at-startup "nextcloud"
+
+spawn-sh-at-startup "$(ssh-agent -c) >/dev/null"

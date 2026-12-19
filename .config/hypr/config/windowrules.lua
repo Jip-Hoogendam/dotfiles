@@ -12,6 +12,20 @@ require("config.colors")
 ----------------------------------------------------------------
 
 hl.window_rule({
+	match = {
+		class = "sipuli",
+	},
+	float = true,
+})
+
+hl.window_rule({
+	match = {
+		class = "^(drawing-app-.*)$",
+	},
+	float = true,
+})
+
+hl.window_rule({
 	match = { class = "^(org%.pulseaudio%.pavucontrol)$" },
 	float = true,
 })

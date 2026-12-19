@@ -96,10 +96,10 @@ end
 
 ## Useful aliases
 # Replace ls with eza
-alias ls='eza -al --color=always --group-directories-first --icons' # preferred listing
-alias la='eza -a --color=always --group-directories-first --icons' # all files and dirs
-alias ll='eza -l --color=always --group-directories-first --icons' # long format
-alias lt='eza -aT --color=always --group-directories-first --icons' # tree listing
+alias ls='eza -al --color=always --group-directories-first --icons auto' # preferred listing
+alias la='eza -a --color=always --group-directories-first --icons auto' # all files and dirs
+alias ll='eza -l --color=always --group-directories-first --icons auto' # long format
+alias lt='eza -aT --color=always --group-directories-first --icons auto' # tree listing
 alias l.="eza -a | grep -e '^\.'" # show only dotfiles
 
 # Common use
@@ -146,8 +146,6 @@ alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
 #function fish_greeting
 #    # smth smth
 #end
-
-eval $(ssh-agent -c) >/dev/null
 
 set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME
 set -gx PATH $HOME/.cabal/bin /home/jip/.ghcup/bin $PATH # ghcup-env
